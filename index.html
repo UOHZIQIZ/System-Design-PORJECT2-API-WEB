@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Record (PR)</title>
+<style>
+:root{font:15px/1.55 system-ui,sans-serif;background:#f7f7f2;color:#192c26;--muted:#50675d;--line:#dbe4da;--green:#265447}
+*{box-sizing:border-box}[hidden]{display:none!important}
+main{max-width:1240px;margin:auto;padding:0 clamp(16px,4vw,52px) 64px}
+.mast{min-height:72px;display:flex;align-items:center;gap:11px}.logo{display:grid;place-items:center;background:#214a3d;color:white;border-radius:10px;width:34px;height:34px;font-size:12px;letter-spacing:.08em}.context{margin-left:auto;color:var(--muted);font-size:.85rem}
+header{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#173e35,#315b4d);color:white;border-radius:20px;padding:clamp(24px,4vw,48px);margin:4px 0 18px}
+header p{margin:0;color:#e0eee5}.eyebrow,.section-label{font-size:.7rem;font-weight:750;letter-spacing:.13em}.section-label{margin:0 0 5px;color:var(--muted)}
+h1{font:500 clamp(2.4rem,6vw,4rem)/1.1 Georgia,serif;margin:8px 0 12px}h2,h3{margin:0}h2{font-size:1.43rem}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}.stats div{display:grid;gap:3px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px clamp(10px,2vw,20px)}.stats span{color:var(--muted);font-size:.82rem}.stats strong{font-size:1.6rem;font-variant-numeric:tabular-nums}
+.layout{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(270px,1fr);gap:20px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.5vw,26px);box-shadow:0 3px 12px #203f2c08}
+form,label{display:grid;gap:5px}form{margin-top:17px;gap:12px}label{font-size:.85rem;font-weight:650}label span{display:inline;font-weight:400;color:var(--muted)}
+input,select,textarea,button{font:inherit;border-radius:8px;padding:.52rem .72rem}input,select,textarea{min-width:0;width:100%;border:1px solid #9bab9e;background:#fcfdfa;color:inherit}textarea{resize:vertical}
+button{background:var(--green);color:white;border:1px solid transparent;cursor:pointer;font-weight:650}button:hover:not(:disabled){filter:brightness(.93)}button:disabled{opacity:.55;cursor:wait}button.secondary{background:#fff;border-color:var(--line);color:var(--green)}button.delete{color:#992d29}
+.actions,.list-heading,.project-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.list-heading,.project-top{justify-content:space-between}
+ul{padding:0;margin:14px 0 0;list-style:none;display:grid;gap:10px}li{padding:15px;border:1px dashed var(--line);border-radius:12px;overflow-wrap:anywhere}.project-card{border-style:solid;background:#fcfdfa}.project-card h3{font-size:1.05rem}.project-card p{margin:.35rem 0;white-space:pre-wrap}.project-card .actions{margin-top:10px}.project-card button{font-size:.82rem}
+.meta,#notice{color:var(--muted);font-size:.9rem}#notice:empty{display:none}
+.badge{border-radius:999px;padding:3px 9px;background:#e9eeed;color:#304441;font-size:.74rem;font-weight:700}.badge[data-status="in-progress"]{background:#f6edce;color:#5c470b}.badge[data-status="completed"]{background:#e2f0e3;color:#225638}
+:focus-visible{outline:3px solid #3e8069;outline-offset:2px}
+@media(max-width:730px){.layout{grid-template-columns:1fr}}
+
+.tag-filter{margin-top:12px;max-width:220px}.color-tag{display:inline-flex;align-items:center;gap:7px;margin-top:4px;padding:2px 10px;border:1px solid var(--line);border-radius:99px;font-size:.78rem;text-transform:capitalize}.color-tag::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--dot,#63706c)}
+.color-tag[data-color="red"]{--dot:#d94f56}
+.color-tag[data-color="orange"]{--dot:#d77b31}
+.color-tag[data-color="yellow"]{--dot:#c4a02e}
+.color-tag[data-color="green"]{--dot:#4b9966}
+.color-tag[data-color="blue"]{--dot:#4b86c7}
+.color-tag[data-color="purple"]{--dot:#9d63b7}
+.color-tag{display:inline-block;width:12px;height:12px;padding:0;border:0;background:var(--dot,#63706c);vertical-align:middle}.color-tag::before{content:none}
+.upcoming{margin-bottom:20px}#upcoming{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.deadline-group{background:#f5f7f3;border-radius:10px;padding:10px 13px;overflow-wrap:anywhere}.deadline-group:first-child{background:#faf0ec}.deadline-group p{margin:4px 0;font-size:.84rem;color:var(--muted)}.view-controls{margin:14px 0}.view-controls button{font-size:.82rem}.checklist{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.checklist summary{cursor:pointer;font-weight:650}.task-line,.task-add{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}.task-line label{display:flex;align-items:center;overflow-wrap:anywhere}.task-line input{width:auto}.task-add button{white-space:nowrap}dialog{border:1px solid var(--line);border-radius:16px;width:min(440px,90vw);padding:24px;color:inherit}dialog::backdrop{background:#183e3670}#tag-fields{display:grid;gap:7px}@media(max-width:560px){#upcoming{grid-template-columns:1fr}}
+/* Workspace theme */
+:root{background:#f4f6f3;color:#182823;--muted:#51655d;--line:#dde5df;--green:#255747;font-size:14px}
+body{margin:0}.topbar{background:#fff;border-bottom:1px solid var(--line)}
+main,.mast{max-width:1320px;margin-inline:auto;padding-inline:clamp(16px,4.5vw,60px)}
+.mast{min-height:64px}.mast strong{letter-spacing:-.015em;font-size:1.05rem}.logo{border-radius:9px;box-shadow:0 2px 4px #18382c22}.context{background:#eff4ef;border:1px solid #e5ece6;border-radius:99px;padding:4px 11px}
+header{margin:28px 0 16px;padding:26px clamp(20px,4vw,42px);border-radius:17px;background:linear-gradient(110deg,#173c33,#295848);min-height:166px;display:grid;align-content:center}
+h1{font:650 clamp(2.15rem,5vw,3.45rem)/1.09 system-ui,sans-serif;letter-spacing:-.055em;margin:5px 0 9px}.eyebrow{color:#b7d7c6}
+.hero-link{display:inline-flex;align-items:center;justify-content:center;position:absolute;right:clamp(20px,4vw,42px);bottom:32px;text-decoration:none;color:#173c33;background:#edf6ed;padding:9px 15px;border-radius:8px;font-weight:750}.hero-link:hover{background:#fff}
+.stats{gap:0;background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden;margin:0 0 22px}.stats div{border:0;border-radius:0;gap:1px;padding:12px clamp(12px,3vw,25px)}.stats div+div{border-left:1px solid var(--line)}.stats strong{font-size:1.75rem;line-height:1.25;letter-spacing:-.04em}.stats div:nth-child(2) strong{color:#315e4e}
+.layout{grid-template-columns:minmax(0,1.85fr) minmax(270px,1fr);gap:20px}.rail{min-width:0;display:grid;gap:16px}
+.panel{min-width:0;padding:20px;border-radius:14px;box-shadow:0 2px 5px #203f2c06}.section-label{color:#567265}.list-heading{gap:10px}
+.project-toolbar{display:flex;gap:12px;align-items:end;justify-content:space-between;flex-wrap:wrap;margin-top:17px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.view-controls{margin:0;gap:3px;padding:3px;background:#edf2ed;border-radius:9px}.view-controls button{border:0;padding:5px 10px;background:white;color:#214c3e;box-shadow:0 1px 3px #214c3e19;border-radius:6px}.view-controls button.secondary{background:transparent;box-shadow:none;color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filters label{font-size:.73rem}.tag-filter{margin:0;max-width:none}.filters select{max-width:160px;font-size:.83rem}
+input,select,textarea{border-color:#ccd8d0;background:#fff}.project-card{background:#fff;padding:15px 16px;border-radius:10px}.project-card h3{letter-spacing:-.015em}.project-card .actions{gap:6px}.project-card button,.list-heading button{font-size:.8rem;padding:4px 9px}.project-card button.secondary:hover,.list-heading button:hover{background:#eef4ef;filter:none}
+.checklist{background:#f5f8f5;border:0;border-radius:8px;padding:8px 10px}
+.upcoming{margin:0}#upcoming{grid-template-columns:1fr;gap:0}.deadline-group,.deadline-group:first-child{background:none;padding:9px 0;border-radius:0;border-top:1px solid var(--line)}.deadline-group:last-child{padding-bottom:0}.deadline-group:first-child strong{color:#944534}
+footer{display:flex;justify-content:space-between;gap:12px;margin-top:26px;padding-top:12px;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line)}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.rail{grid-template-columns:1fr 1fr;align-items:start}.hero-link{position:static;justify-self:start;margin-top:15px}}
+@media(max-width:520px){.rail{grid-template-columns:1fr}.panel{padding:15px}.stats span{font-size:.72rem}.context{display:none}.filters select{max-width:130px}}
+/* Mint palette */
+:root{background:#f6f8f2;color:#20382e;--muted:#4c6559;--line:#dbe8df;--green:#28604a}
+.topbar,.panel,.stats,.stats div,.project-card{background:#fffefb}
+header{background:linear-gradient(112deg,#e6f4e8,#cfebdb);border:1px solid #d3e7d9;color:#183d2d}
+header p,.eyebrow{color:#385e4c}
+.hero-link{background:#28604a;color:#fff}.hero-link:hover{background:#204e3c}
+.logo{background:#dcefe3;color:#23513c;box-shadow:none}
+.context,.view-controls,.checklist{background:#edf5ee}
+header{min-height:108px}header h1{margin:0}header .hero-link{bottom:auto;top:50%;transform:translateY(-50%)}@media(max-width:760px){header .hero-link{position:static;transform:none}}
+
+.preview-note{padding:10px 14px;background:#e2efe7;border:1px solid #d0e3d7;border-radius:8px;color:#22483a}
+
+</style>
+
+
+</head>
+<body>
+<div class="topbar"><nav class="mast" aria-label="Workspace"><span class="logo" aria-hidden="true">PR</span><strong>Project Record</strong></nav></div>
+<main>
+<p class="preview-note" role="note">Course demo · Sample data. Changes are saved only in this browser.</p>
+<header><h1>Project overview</h1><a href="#project-form" class="hero-link" id="new-project">＋ New project</a></header>
+<section class="stats" aria-label="Project overview">
+<div><span>All projects</span><strong id="total-count">—</strong></div>
+<div><span>In progress</span><strong id="progress-count">—</strong></div>
+<div><span>Completed</span><strong id="complete-count">—</strong></div>
+</section>
+<div class="layout">
+<section class="panel" aria-labelledby="list-title">
+<div class="list-heading"><div><h2 id="list-title">My projects</h2></div><button id="tag-settings" type="button" class="secondary">Rename tags</button></div>
+<div class="project-toolbar"><div class="actions view-controls"><button id="active-view" type="button" aria-pressed="true">Active</button><button id="archive-view" type="button" class="secondary" aria-pressed="false">Archive</button></div>
+<div class="filters"><label>Status filter<select id="filter"><option value="">All statuses</option><option value="planned">Planned</option><option value="in-progress">In progress</option><option value="completed">Completed</option></select></label>
+<label class="tag-filter">Color tag<select id="tag-filter"><option value="">All tags</option><option value="untagged">No tag</option><option value="red">Red</option><option value="orange">Orange</option><option value="yellow">Yellow</option><option value="green">Green</option><option value="blue">Blue</option><option value="purple">Purple</option></select></label>
+</div></div>
+<dialog id="tag-dialog"><form method="dialog"><h2>Rename color tags</h2><div id="tag-fields"></div><div class="actions"><button value="save">Save names</button><button value="cancel" class="secondary" formnovalidate>Cancel</button></div></form></dialog>
+<p id="notice" role="status"></p>
+<ul id="projects"></ul>
+</section>
+<aside class="rail"><section class="panel upcoming" aria-labelledby="upcoming-title"><h2 id="upcoming-title">Upcoming deadlines</h2><div id="upcoming"></div></section>
+<section class="panel editor-panel" aria-labelledby="form-title">
+<h2 id="form-title">Add project</h2>
+<form id="project-form">
+<label>Project title<input name="title" maxlength="120" required></label>
+<label>Course<input name="course" maxlength="80" required placeholder="e.g. System Design"></label>
+<label>Due date <span>(optional)</span><input type="date" name="dueDate"></label>
+<label>Status<select name="status"><option value="planned">Planned</option><option value="in-progress">In progress</option><option value="completed">Completed</option></select></label>
+<label>Color tag<select name="tagColor"><option value="">No tag</option><option value="red">Red</option><option value="orange">Orange</option><option value="yellow">Yellow</option><option value="green">Green</option><option value="blue">Blue</option><option value="purple">Purple</option></select></label>
+<label>Notes <span>(optional)</span><textarea name="notes" maxlength="1500" rows="3"></textarea></label>
+<div class="actions"><button type="submit" id="save">Save project</button><button type="button" class="secondary" id="cancel" hidden>Cancel edit</button></div>
+</form>
+</section></aside>
+</div>
+</main><script>
+const dateAt = n => {const d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const tagsKey='pr-workspace-preview-tags-v1';
+const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}};
+let tagNames=read(tagsKey,{});
+const form=document.querySelector('#project-form');
+document.querySelector('#new-project').addEventListener('click',()=>form.elements.namedItem('title').focus({preventScroll:true}));
+const list=document.querySelector('#projects');
+const notice=document.querySelector('#notice');
+const filter=document.querySelector('#filter');
+const tagFilter=document.querySelector('#tag-filter');
+const save=document.querySelector('#save');
+const cancel=document.querySelector('#cancel');
+const heading=document.querySelector('#form-title');
+const labels={planned:'Planned','in-progress':'In progress',completed:'Completed'};
+let items=[],editing='',busy=false,loaded=false;
+
+const demoKey='pr-demo-projects-v1';
+const sampleProjects=[
+  {id:'demo-1',title:'Project Record API',course:'System Design',dueDate:dateAt(3),status:'in-progress',tagColor:'green',notes:'Build and test the project dashboard and API.',tasks:[{title:'Design the data model',done:true},{title:'Verify saved project records',done:false}],archived:false,updatedAt:new Date().toISOString()},
+  {id:'demo-2',title:'Course Project Proposal',course:'System Design',dueDate:dateAt(10),status:'planned',tagColor:'blue',notes:'Outline the project scope and deliverables.',tasks:[],archived:false,updatedAt:new Date().toISOString()}
+];
+async function api(path='',method='GET',body){
+  const records=read(demoKey,sampleProjects);
+  const id=path.slice(1);
+  if(method==='GET')return id?records.find(record=>record.id===id):records;
+  if(method==='DELETE'){
+    write(demoKey,records.filter(record=>record.id!==id));
+    return null;
+  }
+  const current=records.find(record=>record.id===id);
+  if(method==='PUT'&&!current)throw new Error('Project not found.');
+  const record={tasks:[],archived:false,...current,...body,id:current?.id??crypto.randomUUID(),updatedAt:new Date().toISOString()};
+  write(demoKey,[...records.filter(entry=>entry.id!==record.id),record]);
+  return record;
+}
+function el(tag,text,cls){
+  const element=document.createElement(tag);
+  if(text)element.textContent=text;
+  if(cls)element.className=cls;
+  return element;
+}
+let archived=false;
+const openTasks=new Set();
+const tagSelects=[tagFilter,form.elements.namedItem('tagColor')];
+const colorOptions=[...tagSelects[1].options].slice(1);
+const nameFor=color=>tagNames[color]||color[0].toUpperCase()+color.slice(1);
+function updateTagOptions(){
+  for(const select of tagSelects)for(const option of select.options){
+    if(colorOptions.some(c=>c.value===option.value))option.textContent=nameFor(option.value);
+  }
+}
+const dialog=document.querySelector('#tag-dialog');
+document.querySelector('#tag-settings').onclick=()=>{
+  const fields=document.querySelector('#tag-fields');
+  fields.replaceChildren();
+  for(const {value:color} of colorOptions){
+    const label=el('label',color[0].toUpperCase()+color.slice(1));
+    const input=el('input');input.name=color;input.maxLength=32;input.value=tagNames[color]||'';input.placeholder=nameFor(color);
+    label.append(input);fields.append(label);
+  }
+  dialog.returnValue='';dialog.showModal();
+};
+dialog.addEventListener('close',()=>{
+  if(dialog.returnValue!=='save')return;
+  tagNames=Object.fromEntries([...new FormData(dialog.querySelector('form'))].map(([key,value])=>[key,value.trim()]));
+  write(tagsKey,tagNames);updateTagOptions();render();
+});
+for(const [id,value] of [['active-view',false],['archive-view',true]]){
+  document.querySelector('#'+id).onclick=()=>{
+    archived=value;
+    for(const [key,selected] of [['active-view',!value],['archive-view',value]]){
+      const button=document.querySelector('#'+key);
+      button.setAttribute('aria-pressed',selected);
+      button.classList.toggle('secondary',!selected);
+    }
+    render();
+  };
+}
+async function saveExtra(item,changes){
+  await perform(async()=>{
+    const updated=await api('/'+item.id,'PUT',{...item,...changes});
+    items=items.map(row=>row.id===item.id?updated:row);
+    notice.textContent='';
+  });
+}
+function checklist(item){
+  const tasks=item.tasks||[];
+  const details=el('details',null,'checklist');
+  details.open=openTasks.has(item.id);
+  details.ontoggle=()=>{if(details.isConnected){if(details.open)openTasks.add(item.id);else openTasks.delete(item.id)}};
+  details.append(el('summary','Tasks · '+tasks.filter(t=>t.done).length+'/'+tasks.length+' complete'));
+  for(const [index,task] of tasks.entries()){
+    const line=el('div',null,'task-line');
+    const label=el('label',task.title);const check=el('input');check.type='checkbox';check.checked=task.done;check.disabled=busy;
+    check.onchange=()=>saveExtra(item,{tasks:tasks.map((t,i)=>i===index?{...t,done:check.checked}:t)});
+    label.prepend(check);
+    const remove=el('button','Remove','secondary');remove.type='button';remove.disabled=busy;
+    remove.setAttribute('aria-label','Remove task: '+task.title);
+    remove.onclick=()=>saveExtra(item,{tasks:tasks.filter((_,i)=>i!==index)});
+    line.append(label,remove);details.append(line);
+  }
+  const add=el('form',null,'task-add');const input=el('input');input.placeholder='Add a task…';input.setAttribute('aria-label','New task');input.required=true;input.maxLength=100;
+  const button=el('button','Add task');button.disabled=busy;
+  add.append(input,button);
+  add.onsubmit=e=>{e.preventDefault();if(tasks.length>=50){notice.textContent='A project can have up to 50 tasks.';return}if(input.value.trim())saveExtra(item,{tasks:[...tasks,{title:input.value.trim(),done:false}]})};
+  details.append(add);return details;
+}
+function render(){
+  const upcoming=document.querySelector('#upcoming');
+  upcoming.replaceChildren();
+  const due=items.filter(row=>!row.archived&&row.status!=='completed'&&row.dueDate).sort((a,b)=>a.dueDate.localeCompare(b.dueDate));
+  for(const [label,match] of [['Overdue',d=>d<dateAt(0)],['Next 7 days',d=>d>=dateAt(0)&&d<=dateAt(7)],['Later',d=>d>dateAt(7)]]){
+    const group=el('div',null,'deadline-group');
+    group.append(el('strong',label));
+    const rows=due.filter(row=>match(row.dueDate));
+    for(const row of rows)group.append(el('p',row.title+' · '+row.dueDate));
+    if(!rows.length)group.append(el('p','No deadlines'));
+    upcoming.append(group);
+  }
+  const visible=items.filter(item=>Boolean(item.archived)===archived&&(!filter.value||item.status===filter.value)&&(!tagFilter.value||(item.tagColor||'untagged')===tagFilter.value));
+  for(const [key,value] of Object.entries({total:items.length,progress:items.filter(item=>item.status==='in-progress').length,complete:items.filter(item=>item.status==='completed').length})){
+    document.querySelector('#'+key+'-count').textContent=loaded?value:'—';
+  }
+  list.replaceChildren();
+  if(loaded&&!visible.length){list.append(el('li',(filter.value||tagFilter.value)?'No projects match this filter.':'No projects in this view.'));return}
+  for(const item of visible){
+    const row=el('li',null,'project-card');
+    const top=el('div',null,'project-top');
+    const badge=el('span',labels[item.status]||'Unknown status','badge');
+    badge.dataset.status=item.status;
+    top.append(el('h3',item.title),badge);
+    row.append(top,el('p',item.course+' · '+(item.dueDate?'Due '+item.dueDate:'No due date'),'meta'));
+    if(item.tagColor){
+      const tag=el('span',null,'color-tag');
+      tag.setAttribute('role','img');
+      tag.setAttribute('aria-label',nameFor(item.tagColor)+' tag');
+      tag.title=nameFor(item.tagColor);
+      tag.dataset.color=item.tagColor;
+      row.append(tag);
+    }
+    if(item.notes)row.append(el('p',item.notes));
+    const actions=el('div','','actions');
+    const edit=el('button','Edit','secondary');
+    const del=el('button','Delete','secondary delete');
+    edit.disabled=del.disabled=busy;
+    edit.setAttribute('aria-label','Edit '+item.title);
+    del.setAttribute('aria-label','Delete '+item.title);
+    edit.onclick=()=>{
+      editing=item.id;
+      for(const key of ['title','course','dueDate','status','notes','tagColor'])form.elements.namedItem(key).value=item[key]??'';
+      heading.textContent='Edit project';cancel.hidden=false;
+      form.elements.namedItem('title').focus();
+    };
+    del.onclick=async()=>{
+      if(!confirm('Delete this project?'))return;
+      await perform(async()=>{
+        await api('/'+item.id,'DELETE');
+        if(editing===item.id)reset();
+        items=items.filter(row=>row.id!==item.id);
+        notice.textContent='Project deleted.';
+      });
+    };
+    const archive=el('button',item.archived?'Restore':'Archive','secondary');
+    archive.disabled=busy;archive.onclick=()=>saveExtra(item,{archived:!item.archived});
+    row.append(checklist(item));
+    actions.append(edit,archive,del);row.append(actions);list.append(row);
+  }
+}
+function reset(){editing='';form.reset();heading.textContent='Add project';cancel.hidden=true;}
+async function perform(action){
+  if(busy)return;
+  busy=true;save.disabled=cancel.disabled=true;render();
+  try{await action()}catch(error){notice.textContent=error.message}
+  finally{busy=false;save.disabled=cancel.disabled=false;render()}
+}
+filter.onchange=tagFilter.onchange=render;
+cancel.onclick=reset;
+form.onsubmit=async event=>{
+  event.preventDefault();
+  const id=editing,body=Object.fromEntries(new FormData(form));
+  await perform(async()=>{
+    const item=await api(id?'/'+id:'',id?'PUT':'POST',body);
+    items=[...items.filter(row=>row.id!==item.id),item].sort((a,b)=>(a.dueDate||'9999').localeCompare(b.dueDate||'9999')||b.updatedAt.localeCompare(a.updatedAt));
+    filter.value=tagFilter.value='';if(!id&&archived)document.querySelector('#active-view').click();reset();notice.textContent=id?'Changes saved.':'Project added.';
+  });
+};
+updateTagOptions();
+notice.textContent='Loading projects…';
+void perform(async()=>{items=await api();loaded=true;notice.textContent='';});
+
+</script>
+</body>
+</html>
+
