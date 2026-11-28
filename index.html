@@ -73,7 +73,7 @@ header{min-height:108px}header h1{margin:0}header .hero-link{bottom:auto;top:50%
 <body>
 <div class="topbar"><nav class="mast" aria-label="Workspace"><span class="logo" aria-hidden="true">PR</span><strong>Project Record</strong></nav></div>
 <main>
-<p class="preview-note" role="note">Course demo · Sample data. Changes are saved only in this browser.</p>
+<p class="preview-note" role="note">Course demo · Changes are saved only in this browser.</p>
 <header><h1>Project overview</h1><a href="#project-form" class="hero-link" id="new-project">＋ New project</a></header>
 <section class="stats" aria-label="Project overview">
 <div><span>All projects</span><strong id="total-count">—</strong></div>
@@ -106,8 +106,7 @@ header{min-height:108px}header h1{margin:0}header .hero-link{bottom:auto;top:50%
 </section></aside>
 </div>
 </main><script>
-const dateAt = n => {const d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
-const tagsKey='pr-workspace-preview-tags-v1';
+const tagsKey='pr-pages-tags-v2';
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
 const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}};
 let tagNames=read(tagsKey,{});
@@ -123,13 +122,9 @@ const heading=document.querySelector('#form-title');
 const labels={planned:'Planned','in-progress':'In progress',completed:'Completed'};
 let items=[],editing='',busy=false,loaded=false;
 
-const demoKey='pr-demo-projects-v1';
-const sampleProjects=[
-  {id:'demo-1',title:'Project Record API',course:'System Design',dueDate:dateAt(3),status:'in-progress',tagColor:'green',notes:'Build and test the project dashboard and API.',tasks:[{title:'Design the data model',done:true},{title:'Verify saved project records',done:false}],archived:false,updatedAt:new Date().toISOString()},
-  {id:'demo-2',title:'Course Project Proposal',course:'System Design',dueDate:dateAt(10),status:'planned',tagColor:'blue',notes:'Outline the project scope and deliverables.',tasks:[],archived:false,updatedAt:new Date().toISOString()}
-];
+const demoKey='pr-pages-projects-v2';
 async function api(path='',method='GET',body){
-  const records=read(demoKey,sampleProjects);
+  const records=read(demoKey,[]);
   const id=path.slice(1);
   if(method==='GET')return id?records.find(record=>record.id===id):records;
   if(method==='DELETE'){
